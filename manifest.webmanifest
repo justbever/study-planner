@@ -1,0 +1,17 @@
+{
+  "name": "MY DAILY ROUTINE 공부 플래너",
+  "short_name": "공부 플래너",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f8f7fb",
+  "theme_color": "#f6f1ff",
+  "lang": "ko",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
