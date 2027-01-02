@@ -1,0 +1,39 @@
+/* Calendar completion states — MY DAILY ROUTINE */
+.day{
+  min-height:64px;
+  border-radius:13px;
+  border:1px solid #f0edf4;
+  background:#faf9fc;
+  color:#5f5a69;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+  font-weight:650;
+  transition:transform .12s, background .12s;
+}
+.day:active{transform:scale(.97)}
+.day.today{border:2px solid #9d8cde}
+.day.selected{outline:2px solid #8d7bd5;outline-offset:1px}
+.day.done{background:#dff5e7;border:1px solid #a9dfba;color:#176c3b;font-weight:900}
+.day.missed{background:#ffe6e6;border:1px solid #efb2b2;color:#b83232;font-weight:900}
+.day.partial{background:#fff3d5;border:1px solid #ebd18a;color:#8b6410;font-weight:900}
+.day.future{background:#f7f6fa;color:#777184}
+.day .day-mark{font-size:18px;font-weight:950;line-height:1.05;margin:0}
+.day.done .day-mark{color:#188344}
+.day.missed .day-mark{color:#c93636}
+.day.partial .day-mark{color:#a87508}
+.day.today:not(.done):not(.partial){box-shadow:inset 0 0 0 1px #9d8cde}
+.day.done.today{border:2px solid #57b77a}
+.day.missed.today{border:2px solid #d85b5b}
+.calendar-legend{gap:14px;font-size:12px}
+.legend-dot{width:11px;height:11px;border-radius:4px}
+.legend-done{background:#a9dfba}
+.legend-missed{background:#efb2b2}
+.legend-partial{background:#ebd18a}
+.legend-today{background:#c8baf7}
+@media(max-width:700px){
+  .day{min-height:52px;border-radius:10px;gap:3px;font-size:12px}
+  .day .day-mark{font-size:16px}
+}
