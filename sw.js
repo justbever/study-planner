@@ -1,4 +1,4 @@
-const CACHE='study-planner-v4';
+const CACHE='study-planner-v5';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./calendar-enhancements.css'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('study-planner-')&&key!==CACHE).map(key=>caches.delete(key)))).then(()=>self.clients.claim())));
@@ -10,7 +10,7 @@ self.addEventListener('fetch',event=>{
     event.respondWith((async()=>{
       const original=await caches.match(request)||await fetch(request);
       const html=await original.text();
-      const injected=html.includes('calendar-enhancements.css')?html:html.replace('</head>','<link rel="stylesheet" href="./calendar-enhancements.css?v=4"></head>');
+      const injected=html.includes('calendar-enhancements.css')?html:html.replace('</head>','<link rel="stylesheet" href="./calendar-enhancements.css?v=5"></head>');
       const headers=new Headers(original.headers);
       headers.delete('content-length');
       headers.delete('content-encoding');
